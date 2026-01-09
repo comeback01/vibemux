@@ -7,6 +7,7 @@ import (
 	"strings"
 
 	"github.com/lazyvibe/vibemux/internal/model"
+	"github.com/lazyvibe/vibemux/pkg/utils"
 )
 
 // CCRDriver launches commands via Claude Code Runner (ccr).
@@ -33,7 +34,7 @@ func (d *CCRDriver) BuildCommand(workDir string, profile *model.Profile) (*exec.
 		commandLine = "ccr"
 	}
 
-	parts, err := splitCommandLine(commandLine)
+	parts, err := utils.SplitCommandLine(commandLine)
 	if err != nil {
 		return nil, err
 	}
@@ -67,7 +68,7 @@ func (d *CCRDriver) Validate(profile *model.Profile) error {
 		commandLine = "ccr"
 	}
 
-	parts, err := splitCommandLine(commandLine)
+	parts, err := utils.SplitCommandLine(commandLine)
 	if err != nil {
 		return err
 	}

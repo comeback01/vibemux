@@ -455,6 +455,7 @@ func (a *App) setActivePane(index int) {
 	if len(ids) == 0 {
 		a.activePane = 0
 		a.activeTermID = ""
+		a.clearIMEBuffer()
 		a.updateFocusStyles()
 		return
 	}
@@ -467,6 +468,7 @@ func (a *App) setActivePane(index int) {
 	a.activePane = index
 	a.activeTermID = ids[index]
 	a.sessionTabs.SetActiveTab(ids[index])
+	a.clearIMEBuffer()
 	a.updateFocusStyles()
 }
 
@@ -479,6 +481,7 @@ func (a *App) setActivePaneByProject(projectID string) {
 		}
 	}
 	a.activeTermID = projectID
+	a.clearIMEBuffer()
 	a.updateFocusStyles()
 }
 
@@ -487,6 +490,7 @@ func (a *App) normalizeActivePane() {
 	if len(ids) == 0 {
 		a.activePane = 0
 		a.activeTermID = ""
+		a.clearIMEBuffer()
 		a.updateFocusStyles()
 		return
 	}
@@ -495,6 +499,7 @@ func (a *App) normalizeActivePane() {
 	}
 	a.activeTermID = ids[a.activePane]
 	a.sessionTabs.SetActiveTab(a.activeTermID)
+	a.clearIMEBuffer()
 	a.updateFocusStyles()
 }
 
@@ -655,7 +660,14 @@ func (a *App) enterControlMode() {
 		return
 	}
 	a.inputMode = InputModeControl
+	a.clearIMEBuffer()
 	a.updateFocusStyles()
+}
+
+func (a *App) clearIMEBuffer() {
+	if a.imeBuffer != nil {
+		a.imeBuffer.Clear()
+	}
 }
 
 func (a *App) toggleInputMode() {

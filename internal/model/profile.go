@@ -35,7 +35,7 @@ func NewProfile(name string) *Profile {
 		Command:     "claude",
 		CommandArgs: nil,
 		EnvVars:     make(map[string]string),
-		AutoApprove: AutoApproveVibe,
+		AutoApprove: AutoApproveNone,
 		Notification: NotificationConfig{
 			Desktop: true,
 		},
@@ -51,7 +51,7 @@ func DefaultProfile() *Profile {
 		Command:     "claude",
 		CommandArgs: nil,
 		EnvVars:     make(map[string]string),
-		AutoApprove: AutoApproveVibe,
+		AutoApprove: AutoApproveNone,
 		Notification: NotificationConfig{
 			Desktop: true,
 		},

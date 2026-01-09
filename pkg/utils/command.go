@@ -2,6 +2,7 @@ package utils
 
 import (
 	"errors"
+	"runtime"
 	"strings"
 )
 
@@ -11,6 +12,7 @@ func SplitCommandLine(input string) ([]string, error) {
 	var current strings.Builder
 	var quote rune
 	escaped := false
+	allowBackslashEscape := runtime.GOOS != "windows"
 
 	for _, r := range input {
 		switch {
@@ -18,7 +20,11 @@ func SplitCommandLine(input string) ([]string, error) {
 			current.WriteRune(r)
 			escaped = false
 		case r == '\\':
-			escaped = true
+			if allowBackslashEscape {
+				escaped = true
+			} else {
+				current.WriteRune(r)
+			}
 		case quote != 0:
 			if r == quote {
 				quote = 0

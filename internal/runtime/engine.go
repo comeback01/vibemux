@@ -58,17 +58,24 @@ func (e *DefaultEngine) CreateSession(ctx context.Context, project *model.Projec
 		delete(e.sessions, project.ID)
 	}
 
-	// Use native driver for all profiles; command line is user-defined.
-	d, ok := e.registry.Get(model.DriverNative)
-	if !ok {
-		return nil, errors.New("driver not found: native")
-	}
-
 	if project == nil {
 		return nil, errors.New("project is nil")
 	}
+	if profile == nil {
+		return nil, errors.New("profile is nil")
+	}
 	if info, err := os.Stat(project.Path); err != nil || !info.IsDir() {
 		return nil, errors.New("project path not found: " + project.Path)
+	}
+
+	driverType := model.DriverNative
+	if profile.Driver != "" {
+		driverType = profile.Driver
+	}
+
+	d, ok := e.registry.Get(driverType)
+	if !ok {
+		return nil, errors.New("driver not found: " + string(driverType))
 	}
 
 	// Build command

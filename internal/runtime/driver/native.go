@@ -7,6 +7,7 @@ import (
 	"strings"
 
 	"github.com/lazyvibe/vibemux/internal/model"
+	"github.com/lazyvibe/vibemux/pkg/utils"
 )
 
 // NativeDriver launches the claude command directly.
@@ -44,7 +45,7 @@ func (d *NativeDriver) BuildCommand(workDir string, profile *model.Profile) (*ex
 		commandLine = "claude"
 	}
 
-	parts, err := splitCommandLine(commandLine)
+	parts, err := utils.SplitCommandLine(commandLine)
 	if err != nil {
 		return nil, err
 	}
@@ -89,7 +90,7 @@ func (d *NativeDriver) Validate(profile *model.Profile) error {
 		commandLine = "claude"
 	}
 
-	parts, err := splitCommandLine(commandLine)
+	parts, err := utils.SplitCommandLine(commandLine)
 	if err != nil {
 		return err
 	}

@@ -34,17 +34,18 @@ type Session interface {
 
 // PTYSession implements Session using creack/pty.
 type PTYSession struct {
-	id      string
-	cmd     *exec.Cmd
-	ptmx    *os.File
-	output  chan []byte
-	done    chan struct{}
-	status  model.SessionStatus
-	mu      sync.RWMutex
-	ctx     context.Context
-	cancel  context.CancelFunc
-	exitErr error
-	buffer  *RingBuffer // Output history buffer
+	id         string
+	cmd        *exec.Cmd
+	ptmx       *os.File
+	output     chan []byte
+	done       chan struct{}
+	status     model.SessionStatus
+	mu         sync.RWMutex
+	outputOnce sync.Once
+	ctx        context.Context
+	cancel     context.CancelFunc
+	exitErr    error
+	buffer     *RingBuffer // Output history buffer
 }
 
 // NewPTYSession creates a new PTY session.
@@ -115,6 +116,7 @@ func (s *PTYSession) readLoop() {
 	for {
 		select {
 		case <-s.done:
+			s.closeOutput()
 			return
 		default:
 			n, err := s.ptmx.Read(buf)
@@ -125,7 +127,7 @@ func (s *PTYSession) readLoop() {
 					s.status = model.SessionStatusStopped
 				}
 				s.mu.Unlock()
-				close(s.output)
+				s.closeOutput()
 				return
 			}
 			if n > 0 {
@@ -209,6 +211,12 @@ func (s *PTYSession) Write(data []byte) (int, error) {
 	}
 
 	return s.ptmx.Write(data)
+}
+
+func (s *PTYSession) closeOutput() {
+	s.outputOnce.Do(func() {
+		close(s.output)
+	})
 }
 
 // Output returns the output channel.

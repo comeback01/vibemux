@@ -1,6 +1,7 @@
 package model
 
 import (
+	"path/filepath"
 	"time"
 
 	"github.com/google/uuid"
@@ -50,11 +51,8 @@ func (p *Project) DisplayName() string {
 	if p.Name != "" {
 		return p.Name
 	}
-	// Extract basename from path
-	for i := len(p.Path) - 1; i >= 0; i-- {
-		if p.Path[i] == '/' {
-			return p.Path[i+1:]
-		}
+	if p.Path == "" {
+		return ""
 	}
-	return p.Path
+	return filepath.Base(filepath.Clean(p.Path))
 }

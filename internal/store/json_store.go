@@ -314,7 +314,7 @@ func (s *JSONStore) normalizeProfile(p *model.Profile) bool {
 		p.Command = "claude"
 		changed = true
 	}
-	if p.Driver != model.DriverNative {
+	if p.Driver == "" {
 		p.Driver = model.DriverNative
 		changed = true
 	}

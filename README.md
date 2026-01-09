@@ -121,8 +121,7 @@ VibeMux stores configuration in `~/.config/vibemux/`:
 ```
 ~/.config/vibemux/
 ├── config.json      # Main configuration
-├── projects.json    # Project definitions
-└── profiles.json    # Profile definitions
+└── data.json        # Projects + profiles
 ```
 
 ### Grid Layout
@@ -140,7 +139,7 @@ Supported layouts: 2x2, 2x3, 3x3
 
 ### Profile Fields (Advanced)
 
-Profiles are stored in `profiles.json` and can be edited directly:
+Profiles are stored in `data.json` and can be edited directly:
 
 ```json
 {
@@ -150,7 +149,7 @@ Profiles are stored in `profiles.json` and can be edited directly:
   "env_vars": {
     "CLAUDE_CONFIG_DIR": "~/.config/vibemux/claude/default"
   },
-  "auto_approve": "vibe",
+  "auto_approve": "none",
   "notification": {
     "desktop": true,
     "webhook_url": ""
@@ -277,8 +276,7 @@ VibeMux 将配置存储在 `~/.config/vibemux/`：
 ```
 ~/.config/vibemux/
 ├── config.json      # 主配置
-├── projects.json    # 项目定义
-└── profiles.json    # 配置方案定义
+└── data.json        # 项目 + 配置方案
 ```
 
 ### 网格布局
@@ -296,7 +294,7 @@ VibeMux 将配置存储在 `~/.config/vibemux/`：
 
 ### Profile 高级字段
 
-`profiles.json` 中可直接编辑：
+`data.json` 中可直接编辑：
 
 ```json
 {
@@ -306,7 +304,7 @@ VibeMux 将配置存储在 `~/.config/vibemux/`：
   "env_vars": {
     "CLAUDE_CONFIG_DIR": "~/.config/vibemux/claude/default"
   },
-  "auto_approve": "vibe",
+  "auto_approve": "none",
   "notification": {
     "desktop": true,
     "webhook_url": ""
